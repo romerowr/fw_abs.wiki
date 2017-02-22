@@ -16,21 +16,29 @@ $npages (numero de paginas)
 
 Despres d'això, les funcions son les següents:
 
-# query (per fer consultes preparades): Quan es truqui aquesta funció desde un model, el seu objectiu es que es fiqui una sentencia sql ($query) y amb el prepare() es prepari a la base de dades ($this->db->prepare()) mitjançant $this->stmt on es guardara.
+# query (per fer consultes preparades): 
+Quan es truqui aquesta funció desde un model, el seu objectiu es que es fiqui una sentencia sql ($query) y amb el prepare() es prepari a la base de dades ($this->db->prepare()) mitjançant $this->stmt on es guardara.
 
-# bind (per lligar paràmetres de consultes prepareades)  bind($param,$value,$type=null) 
+# bind (per lligar paràmetres de consultes prepareades)  bind($param,$value,$type=null): 
 Que el que fa és un bindValue($param,$value,$type), i depenent del tipus de valor li assigna la constant PDO::PARAM_X corresponent. En cas de INT aquesta X seria INT, en cas de boolean seria BOOL, en cas de que fos NULL seria NULL i per defecte seria STR.
 
-# execute, executa la sentència ($stmt) i retorna el resultat. Aquesta funcio efectua el que hi hagi dins de stmt (podria ser una sentencia de la funcio query per exemple).
+# execute:
+Executa la sentència ($stmt) i retorna el resultat. Aquesta funcio efectua el que hi hagi dins de stmt (podria ser una sentencia de la funcio query per exemple).
 
-# resultSet, extreu l'array de resultats de la sentència executada, utilitza per tant un $this->stmt->fetchAll(PDO::FETCH_ASSOC) 
+# resultSet:
+Extreu l'array de resultats de la sentència executada, utilitza per tant un $this->stmt->fetchAll(PDO::FETCH_ASSOC) 
 
-# single(), és un result però amb una única incidència. En comptes de la funcio fetchAll, s'utilitza la funció fetch.
+# single():
+És un result però amb una única incidència. En comptes de la funcio fetchAll, s'utilitza la funció fetch.
 
-# rowCount() retorna el valor de fileres afectades després d'un INSERT, UPDATE. o DELETE. Conta totes les rows actuals.
+# rowCount():
+Retorna el valor de fileres afectades després d'un INSERT, UPDATE. o DELETE. Conta totes les rows actuals.
 
-# lastInsertId() , retorna l'ultim ID com a string, de l'últim INSERT.
+# lastInsertId(): 
+Retorna l'ultim ID com a string, de l'últim INSERT.
 
-Control de transacciions:
-# beginTransaction(), endTransaction() i cancelTransactio() Començament de la transaction, final y cancelació.
-# debugDumpParams(), fa un return per depurar sentències preaparades: $this->stmt->debugDumpParams(); 
+# Control de transacciions:
+## beginTransaction(), endTransaction() i cancelTransactio():
+Començament de la transaction, final y cancelació.
+## debugDumpParams(): 
+Fa un return per depurar sentències preaparades: $this->stmt->debugDumpParams(); 
